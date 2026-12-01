@@ -28,7 +28,8 @@ public class Day9_MovieTheater extends Challenge {
 
     @Override
     public void doTwoStarSolution() {
-
+        TileFloor tileFloor = new TileFloor(this.getFileContents());
+        System.out.println("Largest red rectangle area within green lines: " + tileFloor.getLargestRedRectangleWithinGreenLines());
     }
 
 }
