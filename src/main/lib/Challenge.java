@@ -18,7 +18,7 @@ public abstract class Challenge {
     private String readFileAsString(String fileName)
             throws IOException
     {
-        final String inputFileLocation = "resources\\";
+        final String inputFileLocation = "resources/";
         return new String(Files.readAllBytes(Paths.get(inputFileLocation + fileName)));
     }
 

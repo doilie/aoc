@@ -27,4 +27,12 @@ public class TileFloorTest {
         TileFloor tileFloor = new TileFloor(getSampleData());
         assertEquals(BigInteger.valueOf(50), tileFloor.getLargestRedRectangleArea());
     }
+
+
+    @Test
+    void testGetLargestRedRectangleAreaWithinGreenLines()
+    {
+        TileFloor tileFloor = new TileFloor(getSampleData());
+        assertEquals(BigInteger.valueOf(24), tileFloor.getLargestRedRectangleWithinGreenLines());
+    }
 }
