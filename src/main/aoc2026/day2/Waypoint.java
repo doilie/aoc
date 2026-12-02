@@ -1,19 +1,19 @@
 package aoc2026.day2;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class Waypoint
 {
-    private final Map<Character, Integer> colorPositions = new HashMap<>();
-    private final int wayPointSize;
+    private final List<Character> colors = new ArrayList<>();
 
     Waypoint(String colors)
     {
-        wayPointSize = colors.length();
-        for (int i = 0; i < wayPointSize; i++)
+        for (int i = 0; i < colors.length(); i++)
         {
-            colorPositions.put(colors.charAt(i), i);
+            this.colors.add(colors.charAt(i));
         }
     }
 
@@ -25,20 +25,40 @@ public class Waypoint
         for (int i = 0; i < program.length(); i++)
         {
             char currProgramChar = program.charAt(i);
-            Integer currProgramCharColorPosition = colorPositions.get(currProgramChar);
-            if (currProgramCharColorPosition != null)
+            int currProgramCharColorPosition = colors.indexOf(currProgramChar);
+            if (currProgramCharColorPosition > currPos)
             {
-                if (currProgramCharColorPosition > currPos)
-                {
-                    distance += currProgramCharColorPosition - currPos;
-                }
-                else {
-                    distance += wayPointSize + (currProgramCharColorPosition - currPos);
-                }
-                currPos = currProgramCharColorPosition;
+                distance += currProgramCharColorPosition - currPos;
             }
+            else {
+                distance += colors.size() + (currProgramCharColorPosition - currPos);
+            }
+            currPos = currProgramCharColorPosition;
         }
 
         return distance;
+    }
+
+    public String rearrangeForMaxDistance(String program)
+    {
+        Map<Character, Integer> charCount = new HashMap<>();
+        for (int i = 0; i < program.length(); i++)
+        {
+            char currProgramChar = program.charAt(i);
+            charCount.putIfAbsent(currProgramChar, 0);
+            charCount.put(currProgramChar, charCount.get(currProgramChar) + 1);
+        }
+
+        StringBuilder sb = new StringBuilder();
+        sb.repeat(String.valueOf(colors.getFirst()), charCount.get(colors.getFirst()));
+        for (int i = colors.size() - 1; i > 0; i--)
+        {
+            if (charCount.get(colors.get(i)) != null)
+            {
+                sb.repeat(String.valueOf(colors.get(i)), charCount.get(colors.get(i)));
+            }
+        }
+
+        return sb.toString();
     }
 }

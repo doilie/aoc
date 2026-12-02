@@ -20,11 +20,31 @@ class WaypointTest
         );
     }
 
+    private static Stream<Arguments> provideProgramsToRearrange()
+    {
+        return Stream.of(
+                Arguments.of("rybryb", "rrbbyy", 32),
+                Arguments.of("vrvbvg", "rvvvbg", 33),
+                Arguments.of("groovyyoyo", "rvgyyyoooo", 55),
+                Arguments.of("roygbvroygbvroygbv", "rrrvvvbbbgggyyyooo", 103)
+        );
+    }
+
     @ParameterizedTest
     @MethodSource("provideProgramsForRoygbv")
     void testGetDistanceTraveled(String program, int distance)
     {
         Waypoint waypoint = new Waypoint("roygbv");
         assertEquals(distance, waypoint.getDistanceTraveled(program));
+    }
+
+    @ParameterizedTest
+    @MethodSource("provideProgramsToRearrange")
+    void testGetDistanceTraveledRearranged(String program, String rearranged, int distance)
+    {
+        Waypoint waypoint = new Waypoint("roygbv");
+        String rearrangedResult = waypoint.rearrangeForMaxDistance(program);
+        assertEquals(rearranged, rearrangedResult);
+        assertEquals(distance, waypoint.getDistanceTraveled(rearrangedResult));
     }
 }

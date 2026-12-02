@@ -21,16 +21,16 @@ public class Day2_FulminatingFarmland extends Challenge {
 
     }
 
+    private final Waypoint waypoint = new Waypoint("roygbv");
+
     @Override
     public void doOneStarSolution() {
-        Waypoint waypoint = new Waypoint("roygbv");
         System.out.println("Distance traveled: " + waypoint.getDistanceTraveled(getFileContents().trim()));
     }
 
     @Override
     public void doTwoStarSolution() {
-
-        System.out.println("Product of 3 least common ids: ");
+        System.out.println("Distance traveled for rearranged program: " + waypoint.getDistanceTraveled(waypoint.rearrangeForMaxDistance(getFileContents().trim())));
     }
 
 }
